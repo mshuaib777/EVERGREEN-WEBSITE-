@@ -1,24 +1,261 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f3b31"><title>Evergreen | Personalised gifts and acrylic creations</title>
-<meta name="description" content="Personalised gifts, acrylic creations, Eid and wedding keepsakes. Enquire on WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"></head><body>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#products">Our Products</a><a href="#categories">Product Categories</a><a href="#booking">Custom Order Booking</a><a href="#about">About Evergreen</a><a href="#contact">Contact Us</a></nav>
-<header id="home"><div class="w hero"><div class="intro"><h1>Evergreen</h1><p>Personalised gifts, acrylic creations and keepsakes for Eid, weddings and home.</p>
-<a class="btn" href="#booking">Book your order</a><br>
-<a href="tel:+919421952911">+91 94219 52911</a><a href="tel:+917757952911">+91 77579 52911</a></div><div class="arches" id="arches"></div></div></header>
-<section class="w" id="categories"><h2>Product categories</h2><div class="cats" id="cats"></div></section>
-<main class="w" id="products"><h2>Our products</h2><div class="bar"><div><div class="row"><input id="q" type="search" placeholder="Search products" aria-label="Search products">
-<select id="sort" aria-label="Sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div><div id="filters"></div></div></div>
-<p id="count" role="status"></p><div class="grid" id="grid"></div></main>
-<section class="w" id="how"><h2>How to order</h2><ol class="steps"><li><h3>Choose</h3><p>Pick a product you love.</p></li><li><h3>Personalise</h3><p>Tell us the name, size, colour and date you need.</p></li><li><h3>Confirm on WhatsApp</h3><p>Send your enquiry and we will confirm price and availability.</p></li></ol></section>
-<section class="w" id="booking"><h2>Custom order booking</h2><p>Pick a product, tell us how you want it, then send the enquiry on WhatsApp. We will confirm price and availability.</p><label for="pick">Product</label><select id="pick"></select> <button class="btn" id="go">Book your order</button></section>
-<section class="w" id="about"><h2>About Evergreen</h2><p>Evergreen makes personalised gifts, acrylic creations and keepsakes for Eid, weddings and home. Every order can be discussed with us and customised for you.</p></section>
-<section class="w" id="contact"><h2>Contact us</h2><p>Call or message either number.</p><p><a href="tel:+919421952911">Call +91 94219 52911</a> or <a href="https://wa.me/919421952911" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="tel:+917757952911">Call +91 77579 52911</a> or <a href="https://wa.me/917757952911" target="_blank" rel="noopener">WhatsApp</a></p></section>
-<footer><h2>Made with care, customised for you</h2><p>Contact us for personalisation, availability and the latest prices.</p><p><a href="tel:+919421952911">+91 94219 52911</a><a href="tel:+917757952911">+91 77579 52911</a></p></footer>
-<button class="btn" id="fab">WhatsApp us</button>
-<dialog id="choose" aria-labelledby="ct"><h3 id="ct"></h3><p>Choose a WhatsApp number</p><a class="btn" id="n1" target="_blank" rel="noopener">+91 94219 52911</a><a class="btn" id="n2" target="_blank" rel="noopener">+91 77579 52911</a><button onclick="choose.close()">Cancel</button></dialog>
-<dialog id="order" aria-labelledby="ot"><button type="button" onclick="order.close()">Close</button><h2 id="ot">Book your order</h2><form id="form"><p>Fields marked * are required.</p><fieldset><legend>Your details</legend><label>Full name *<input name="Customer Name" required pattern=".*\S.*" autocomplete="name"></label><label>Mobile number *<input name="Mobile Number" required type="tel" autocomplete="tel" pattern="(\+?91[ \-]?)?[6-9][0-9]{4}[ \-]?[0-9]{5}" title="Enter a 10-digit Indian mobile number"></label><label>Email (optional)<input name="Email" type="email"></label><label>City / location *<input name="City" required pattern=".*\S.*"></label></fieldset><fieldset><legend>Product</legend><label>Selected product<input name="Selected Product" readonly></label><label>Category<input name="Category" readonly></label><label>Listed price<input name="Listed Price" readonly></label><label>Quantity *<input name="Quantity" required type="number" min="1" step="1" value="1"></label><label>Required by date *<input name="Required By" id="due" type="date" required></label><label>Delivery or pickup *<select name="Delivery Type" id="dtype" required><option value="">Select</option><option>Pickup</option><option>Home delivery</option></select></label><label id="addrBox" hidden>Delivery address with PIN code *<textarea name="Delivery Address" id="addr" rows="2"></textarea></label><label>Size / dimensions<input name="Dimensions" ></label><label>Colour<input name="Colour" ></label><label>Material / design preference<input name="Material / Design" ></label></fieldset><fieldset><legend>Customisation</legend><label>Describe what you want *<textarea name="Customization Requirements" rows="3" required></textarea></label><label>Special instructions<textarea name="Additional Instructions" rows="3" ></textarea></label><label>Reference image (optional)<input type="file" id="ref" accept="image/*"></label><img id="prevImg" alt="Your reference image" hidden><small>WhatsApp links cannot attach files. Please attach this image in the chat after your message opens.</small></fieldset><button class="btn">Submit Custom Order Enquiry</button></form><div id="review" hidden><h3>Check your order</h3><pre id="sum"></pre><p>Choose a WhatsApp number to send it to. Then press Send in WhatsApp.</p><a class="btn" id="w1" target="_blank" rel="noopener">WhatsApp +91 94219 52911</a> <a class="btn" id="w2" target="_blank" rel="noopener">WhatsApp +91 77579 52911</a><br><button type="button" id="copy">Copy order details</button> <button type="button" id="edit">Edit details</button></div></dialog>
-<dialog id="view" aria-label="Product photos"><div class="ctl"><h3 id="vt"></h3><button onclick="view.close()">Close</button></div><img id="big" alt="" title="Tap to enlarge"><div class="ctl"><button id="prev">Previous</button><span id="num"></span><button id="next">Next</button></div><div class="ctl"><button id="ask">Enquire on WhatsApp</button><button class="btn" id="book">Book your order</button></div><div id="thumbs"></div><div id="detail"></div></dialog>
-<script src="js/script.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f3b31" />
+    <title>Evergreen | Personalised gifts and acrylic creations</title>
+    <meta
+      name="description"
+      content="Personalised gifts, acrylic creations, Eid and wedding keepsakes. Enquire on WhatsApp."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="#home">Home</a><a href="#products">Our Products</a
+      ><a href="#categories">Product Categories</a
+      ><a href="#booking">Custom Order Booking</a
+      ><a href="#about">About Evergreen</a><a href="#contact">Contact Us</a>
+    </nav>
+    <header id="home">
+      <div class="w hero">
+        <div class="intro">
+          <h1>Evergreen</h1>
+          <p>
+            Personalised gifts, acrylic creations and keepsakes for Eid,
+            weddings and home.
+          </p>
+          <a class="btn" href="#booking">Book your order</a><br />
+          <a href="tel:+919421952911">+91 94219 52911</a
+          ><a href="tel:+917757952911">+91 77579 52911</a>
+        </div>
+        <div class="arches" id="arches"></div>
+      </div>
+    </header>
+    <section class="w" id="categories">
+      <h2>Product categories</h2>
+      <div class="cats" id="cats"></div>
+    </section>
+    <main class="w" id="products">
+      <h2>Our products</h2>
+      <div class="bar">
+        <div>
+          <div class="row">
+            <input
+              id="q"
+              type="search"
+              placeholder="Search products"
+              aria-label="Search products"
+            />
+            <select id="sort" aria-label="Sort">
+              <option value="">Featured</option>
+              <option value="1">Price: low to high</option>
+              <option value="-1">Price: high to low</option>
+            </select>
+          </div>
+          <div id="filters"></div>
+        </div>
+      </div>
+      <p id="count" role="status"></p>
+      <div class="grid" id="grid"></div>
+    </main>
+    <section class="w" id="how">
+      <h2>How to order</h2>
+      <ol class="steps">
+        <li>
+          <h3>Choose</h3>
+          <p>Pick a product you love.</p>
+        </li>
+        <li>
+          <h3>Personalise</h3>
+          <p>Tell us the name, size, colour and date you need.</p>
+        </li>
+        <li>
+          <h3>Confirm on WhatsApp</h3>
+          <p>Send your enquiry and we will confirm price and availability.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="w" id="booking">
+      <h2>Custom order booking</h2>
+      <p>
+        Pick a product, tell us how you want it, then send the enquiry on
+        WhatsApp. We will confirm price and availability.
+      </p>
+      <label for="pick">Product</label
+      ><select id="pick"></select>
+      <button class="btn" id="go">Book your order</button>
+    </section>
+    <section class="w" id="about">
+      <h2>About Evergreen</h2>
+      <p>
+        Evergreen makes personalised gifts, acrylic creations and keepsakes for
+        Eid, weddings and home. Every order can be discussed with us and
+        customised for you.
+      </p>
+    </section>
+    <section class="w" id="contact">
+      <h2>Contact us</h2>
+      <p>Call or message either number.</p>
+      <p>
+        <a href="tel:+919421952911">Call +91 94219 52911</a> or
+        <a href="https://wa.me/919421952911" target="_blank" rel="noopener"
+          >WhatsApp</a
+        >
+      </p>
+      <p>
+        <a href="tel:+917757952911">Call +91 77579 52911</a> or
+        <a href="https://wa.me/917757952911" target="_blank" rel="noopener"
+          >WhatsApp</a
+        >
+      </p>
+    </section>
+    <footer>
+      <h2>Made with care, customised for you</h2>
+      <p>Contact us for personalisation, availability and the latest prices.</p>
+      <p>
+        <a href="tel:+919421952911">+91 94219 52911</a
+        ><a href="tel:+917757952911">+91 77579 52911</a>
+      </p>
+    </footer>
+    <button class="btn" id="fab">WhatsApp us</button>
+    <dialog id="choose" aria-labelledby="ct">
+      <h3 id="ct"></h3>
+      <p>Choose a WhatsApp number</p>
+      <a class="btn" id="n1" target="_blank" rel="noopener">+91 94219 52911</a
+      ><a class="btn" id="n2" target="_blank" rel="noopener">+91 77579 52911</a
+      ><button onclick="choose.close()">Cancel</button>
+    </dialog>
+    <dialog id="order" aria-labelledby="ot">
+      <button type="button" onclick="order.close()">Close</button>
+      <h2 id="ot">Book your order</h2>
+      <form id="form">
+        <p>Fields marked * are required.</p>
+        <fieldset>
+          <legend>Your details</legend>
+          <label
+            >Full name *<input
+              name="Customer Name"
+              required
+              pattern=".*\S.*"
+              autocomplete="name" /></label
+          ><label
+            >Mobile number *<input
+              name="Mobile Number"
+              required
+              type="tel"
+              autocomplete="tel"
+              pattern="(\+?91[ \-]?)?[6-9][0-9]{4}[ \-]?[0-9]{5}"
+              title="Enter a 10-digit Indian mobile number" /></label
+          ><label>Email (optional)<input name="Email" type="email" /></label
+          ><label
+            >City / location *<input name="City" required pattern=".*\S.*"
+          /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Product</legend>
+          <label
+            >Selected product<input name="Selected Product" readonly /></label
+          ><label>Category<input name="Category" readonly /></label
+          ><label>Listed price<input name="Listed Price" readonly /></label
+          ><label
+            >Quantity *<input
+              name="Quantity"
+              required
+              type="number"
+              min="1"
+              step="1"
+              value="1" /></label
+          ><label
+            >Required by date *<input
+              name="Required By"
+              id="due"
+              type="date"
+              required /></label
+          ><label
+            >Delivery or pickup *<select
+              name="Delivery Type"
+              id="dtype"
+              required
+            >
+              <option value="">Select</option>
+              <option>Pickup</option>
+              <option>Home delivery</option>
+            </select></label
+          ><label id="addrBox" hidden
+            >Delivery address with PIN code *<textarea
+              name="Delivery Address"
+              id="addr"
+              rows="2"
+            ></textarea></label
+          ><label>Size / dimensions<input name="Dimensions" /></label
+          ><label>Colour<input name="Colour" /></label
+          ><label
+            >Material / design preference<input name="Material / Design"
+          /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Customisation</legend>
+          <label
+            >Describe what you want *<textarea
+              name="Customization Requirements"
+              rows="3"
+              required
+            ></textarea></label
+          ><label
+            >Special instructions<textarea
+              name="Additional Instructions"
+              rows="3"
+            ></textarea></label
+          ><label
+            >Reference image (optional)<input
+              type="file"
+              id="ref"
+              accept="image/*" /></label
+          ><img id="prevImg" alt="Your reference image" hidden /><small
+            >WhatsApp links cannot attach files. Please attach this image in the
+            chat after your message opens.</small
+          >
+        </fieldset>
+        <button class="btn">Submit Custom Order Enquiry</button>
+      </form>
+      <div id="review" hidden>
+        <h3>Check your order</h3>
+        <pre id="sum"></pre>
+        <p>
+          Choose a WhatsApp number to send it to. Then press Send in WhatsApp.
+        </p>
+        <a class="btn" id="w1" target="_blank" rel="noopener"
+          >WhatsApp +91 94219 52911</a
+        >
+        <a class="btn" id="w2" target="_blank" rel="noopener"
+          >WhatsApp +91 77579 52911</a
+        ><br /><button type="button" id="copy">Copy order details</button>
+        <button type="button" id="edit">Edit details</button>
+      </div>
+    </dialog>
+    <dialog id="view" aria-label="Product photos">
+      <div class="ctl">
+        <h3 id="vt"></h3>
+        <button onclick="view.close()">Close</button>
+      </div>
+      <img id="big" alt="" title="Tap to enlarge" />
+      <div class="ctl">
+        <button id="prev">Previous</button><span id="num"></span
+        ><button id="next">Next</button>
+      </div>
+      <div class="ctl">
+        <button id="ask">Enquire on WhatsApp</button
+        ><button class="btn" id="book">Book your order</button>
+      </div>
+      <div id="thumbs"></div>
+      <div id="detail"></div>
+    </dialog>
+    <script src="js/script.js"></script>
+  </body>
+</html>
